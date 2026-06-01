@@ -1,0 +1,51 @@
+
+
+
+<mat-card>
+    <h2>
+       🏫 {{isEditMode ? 'Update Student':'Add Student'}}
+    </h2>
+    <form #stdform4="ngForm" (ngSubmit)="OnSubmit()">
+        <div class="form-group">
+           👉 <label for="fullName">FullName</label>
+            <input type="text" name="fullName" title="fullName" ngModel required class="form-control">
+        </div>
+
+    
+    <div class="form-group">
+       👉 <label for="attendance">Attendance</label>
+        <input type="number" title="attendance" name="attendance" ngModel required class="form-control">
+    </div>
+
+    <div class="form-group">
+       👉 <label for="grade">Grade</label>
+        <select name="grade" id="grade" ngModel class="form-control" required>
+            <option value="A+">A+</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+       👉 <label for="gender">Gender</label>
+        <select name="gender" id="gender" ngModel required class="form-control">
+            <option value="🙋🏼‍♀️">🙋🏼‍♀️Female</option>
+            <option value="🙋🏼‍♂️">🙋🏼‍♂️Male</option>
+        </select>
+    </div>
+
+    <button 
+    *ngIf="!isEditMode"
+    [disabled]="stdform4.invalid"
+    mat-raised-button color="primary" class="w-100">Add Student</button>
+
+    </form>
+
+    <button 
+    (click)="onUpdte()"
+    *ngIf="isEditMode"
+    [disabled]="stdform4.invalid"
+    mat-raised-button color="warn" class="w-100">Update Student</button>
+
+</mat-card>

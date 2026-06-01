@@ -1,0 +1,49 @@
+
+
+<mat-card>
+    <table class="table" *ngIf="StudentArr.length>0 ; else nostd">
+        <thead>
+            <tr>
+                <th>Std.Id</th>
+                <th>Name</th>
+                <th  class="text-center">Attetendance</th>
+                <th>Grade</th>
+                <th  class="text-center">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let std of StudentArr; let i = index ; trackBy : onTrackby">
+                <td>
+                    {{i+1}}
+                </td>
+                <td>
+                   {{std.gender}}  {{std.fullName}}
+                </td>
+                <td  class="text-center"
+                [ngClass]="{
+                    'text-success':std.attendance>=75&&std.attendance<=100,
+                    'text-warning':std.attendance>=50&&std.attendance<75,
+                    'text-danger':std.attendance<50
+                }"
+                >
+                    {{std.attendance}}
+                </td>
+                <td>
+                    {{std.grade}}
+                </td>
+                <td class="text-center">
+                    <button
+                    (click)="OnEdit(std)"
+                    mat-mini-fab color="primary"><mat-icon>edit</mat-icon></button>
+                    <button
+                    (click)="OnRemove(std.id)"
+                    class="ml-3" mat-mini-fab color="warn"><mat-icon>delete</mat-icon></button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</mat-card>
+
+<ng-template #nostd>
+    <p class="alert alert-info">students not found.....</p>
+</ng-template>
